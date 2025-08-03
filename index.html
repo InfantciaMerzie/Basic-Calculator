@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Basic Calculator</title>
+  <style>
+    body {
+      background: #0f0f0f;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background: #1c1c1c;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px #00f0ff80;
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .display {
+      background: black;
+      color: #00fff7;
+      font-size: 2rem;
+      padding: 20px;
+      text-align: right;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      box-shadow: inset 0 0 8px #00fff77e;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      padding: 20px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #2e2e2e;
+      color: #fff;
+      box-shadow: 0 4px #00ffd5;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      background: #00ffd5;
+      color: black;
+    }
+
+    .equal {
+      grid-column: span 2;
+      background: #00ff94;
+      color: black;
+      font-weight: bold;
+    }
+
+    .clear {
+      background: #ff5757;
+    }
+
+    .clear:hover {
+      background: #ff2222;
+    }
+
+    @media (max-width: 400px) {
+      .calculator {
+        max-width: 90%;
+      }
+
+      .display {
+        font-size: 1.5rem;
+        padding: 15px;
+      }
+
+      button {
+        padding: 15px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+      <button onclick="clearDisplay()" class="clear">C</button>
+      <button onclick="appendValue('(')">(</button>
+      <button onclick="appendValue(')')">)</button>
+      <button onclick="appendValue('/')">÷</button>
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button onclick="appendValue('*')">×</button>
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="appendValue('-')">−</button>
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('+')">+</button>
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button onclick="calculate()" class="equal">=</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById('display');
+
+    function appendValue(value) {
+      if (display.innerText === '0') {
+        display.innerText = value;
+      } else {
+        display.innerText += value;
+      }
+    }
+
+    function clearDisplay() {
+      display.innerText = '0';
+    }
+
+    function calculate() {
+      try {
+        display.innerText = eval(display.innerText);
+      } catch (e) {
+        display.innerText = 'Error';
+      }
+    }
+  </script>
+</body>
+</html>
